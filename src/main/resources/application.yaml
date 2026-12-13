@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: life-tracker-backend
   datasource:
@@ -21,3 +23,12 @@ management:
     health:
       probes:
         enabled: true
+
+spotify:
+  # Valor por defecto vacío para que la app (y los tests/CI) arranquen aunque no exista .env
+  client-id: ${SPOTIFY_CLIENT_ID:}
+  client-secret: ${SPOTIFY_CLIENT_SECRET:}
+  redirect-uri: ${SPOTIFY_REDIRECT_URI:http://127.0.0.1:8080/api/v1/spotify/callback}
+  sync:
+    enabled: ${SPOTIFY_SYNC_ENABLED:true}
+    interval: PT15M   # formato ISO-8601: cada 15 minutos
