@@ -1,7 +1,8 @@
 # Producción en el servidor Linux de casa.
 # Usa la imagen que publica GitHub Actions en GitHub Container Registry.
-#   cp .env.example .env   (y cambia las contraseñas)
+#   cp .env.example .env   (y rellena los valores: contraseña de BD y claves de Spotify)
 #   docker compose pull && docker compose up -d
+#   Actualizar a la última imagen: docker compose pull app && docker compose up -d
 services:
   db:
     image: postgres:17-alpine
@@ -24,6 +25,10 @@ services:
       DB_URL: jdbc:postgresql://db:5432/${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
+      SPOTIFY_REDIRECT_URI: ${SPOTIFY_REDIRECT_URI:-http://127.0.0.1:8080/api/v1/spotify/callback}
+      TZ: Europe/Madrid
     ports:
       - "8080:8080"
     depends_on:
