@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: life-tracker-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lifetracker}
+    username: ${DB_USER:lifetracker}
+    password: ${DB_PASSWORD:lifetracker}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
